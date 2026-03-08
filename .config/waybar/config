@@ -16,11 +16,9 @@
     "clock"
   ],
   "modules-right": [
-    "idle_inhibitor",
-    "backlight",
+    //"idle_inhibitor",
     "pulseaudio",
     "network",
-    "battery",
     "custom/powermenu"
   ],
 
@@ -87,7 +85,7 @@
     "tooltip-format-ethernet": "{ipaddr}",
     "tooltip-format-disconnected": "Disconnected",
     "interval": 30,
-    "on-click": "xdg-terminal-exec impala"
+    "on-click": "foot nmtui"
   },
   "battery": {
     "states": {
@@ -104,9 +102,20 @@
       " "
     ]
   },
+  //"custom/powermenu": {
+  //"format": " ",
+  //"on-click": "systemctl poweroff",
+  //"tooltip": false
+  //}
   "custom/powermenu": {
-    "format": " ",
-    "on-click": "nwg-bar",
-    "tooltip": false
+	  "format" : " ",
+		"tooltip": false,
+		"menu": "on-click",
+		"menu-file": "~/.config/waybar/power_menu.xml",
+		"menu-actions": {
+			"shutdown": "systemctl poweroff",
+			"spm": "foot spm",
+			"btop": "foot btop",
+		}
   }
 }

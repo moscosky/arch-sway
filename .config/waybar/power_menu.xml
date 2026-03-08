@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkMenu" id="menu">
+    <child>
+        <object class="GtkMenuItem" id="shutdown">
+			<property name="label">Shutdown</property>
+        </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="delimiter1"/>
+    </child>
+    <child>
+		<object class="GtkMenuItem" id="spm">
+			<property name="label">SPM</property>
+		</object>
+    </child>
+    <child>
+		<object class="GtkMenuItem" id="btop">
+			<property name="label">Btop</property>
+		</object>
+    </child>
+  </object>
+</interface>

@@ -24,7 +24,7 @@ set $menu fuzzel
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 #output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
 output * bg ~/.config/sway/arch.png fill
-output DSI-1 transform 90 scale 1.7
+#output DSI-1 transform 90 scale 1.7
 #
 # Example configuration:
 #
@@ -91,17 +91,17 @@ set $highlight #bd93f9
 # Basics:
 #
     # Start a terminal
-    bindsym $mod+t exec $term
-
+    bindsym $mod+return exec $term
     # Kill focused window
     bindsym $mod+w kill
 
     # Start your launcher
-    bindsym $mod+d exec $menu
+    bindsym $mod+space exec $menu
 
     # Browser
     bindsym $mod+b exec firefox
 
+    bindsym $mod+Ctrl+l exec swaylock -f -c 000000
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
     # Despite the name, also works for non-floating windows.
@@ -248,6 +248,7 @@ bar {
     swaybar_command waybar
 }
 
-exec ~/.config/sway/scripts/auto-rotate.sh
+#exec ~/.config/sway/scripts/auto-rotate.sh
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 
 include /etc/sway/config.d/*
